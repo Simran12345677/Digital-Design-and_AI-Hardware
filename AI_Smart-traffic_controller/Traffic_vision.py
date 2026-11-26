@@ -8,7 +8,7 @@ from inference import get_model
 ARDUINO_PORT = "COM3"
 BAUD_RATE = 9600
 MODEL_ID = "car-nimrg/2"
-API_KEY = "dDaSb7oogANpjfnOYx0P"
+API_KEY = "dDa*************P"
 ESP32_STREAM_URL = "http://10.207.84.104/stream"
 
 # --- 2. MODEL LOAD ---
