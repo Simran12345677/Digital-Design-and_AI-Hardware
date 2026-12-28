@@ -1,11 +1,11 @@
-module tb_alu_8bit;
-    reg [7:0] A, B;
+module tb_alu_16bit_simple;
+    reg [15:0] A, B;
     reg [3:0] ALU_Sel;
-    wire [8:0] ALU_Out;
+    wire [31:0] ALU_Out;
     integer pass_count = 0;
     integer fail_count = 0;
 
-    alu_8bit uut (
+    alu_16bit uut (
         .A(A),
         .B(B),
         .ALU_Sel(ALU_Sel),
@@ -14,9 +14,9 @@ module tb_alu_8bit;
 
     initial begin
         $dumpfile("dump.vcd");
-        $dumpvars(0, tb_alu_8bit);
+        $dumpvars(0, tb_alu_16bit_simple);
 
-        A = 8'd170; B = 8'd15; // susing same A and B for all
+        A = 16'd170; B = 16'd15; // using same A and B for all
 
         // Test 0: Addition
         ALU_Sel = 4'b0000; #10;
@@ -34,21 +34,21 @@ module tb_alu_8bit;
         ALU_Sel = 4'b0011; #10;
         check(A / B, "Division");
 
-        // Test 4: Logical Shift Left
+        // Test 4: Shift Left
         ALU_Sel = 4'b0100; #10;
         check(A << 1, "Shift Left");
 
-        // Test 5: Logical Shift Right
+        // Test 5: Shift Right
         ALU_Sel = 4'b0101; #10;
         check(A >> 1, "Shift Right");
 
         // Test 6: Rotate Left
         ALU_Sel = 4'b0110; #10;
-        check({A[6:0], A[7]}, "Rotate Left");
+        check({A[14:0], A[15]}, "Rotate Left");
 
         // Test 7: Rotate Right
         ALU_Sel = 4'b0111; #10;
-        check({A[0], A[7:1]}, "Rotate Right");
+        check({A[0], A[15:1]}, "Rotate Right");
 
         // Test 8: AND
         ALU_Sel = 4'b1000; #10;
@@ -64,31 +64,31 @@ module tb_alu_8bit;
 
         // Test 11: NOR
         ALU_Sel = 4'b1011; #10;
-        check(~(A | B), "NOR");
+        check({16'b0, ~(A | B)}, "NOR");
 
         // Test 12: NAND
         ALU_Sel = 4'b1100; #10;
-        check(~(A & B), "NAND");
+        check({16'b0, ~(A & B)}, "NAND");
 
         // Test 13: XNOR
         ALU_Sel = 4'b1101; #10;
-        check(~(A ^ B), "XNOR");
+        check({16'b0, ~(A ^ B)}, "XNOR");
 
         // Test 14: Greater Than
         ALU_Sel = 4'b1110; #10;
-        check((A > B) ? 8'd1 : 8'd0, "Greater Than");
+        check((A > B) ? 32'd1 : 32'd0, "Greater Than");
 
         // Test 15: Equal To
         ALU_Sel = 4'b1111; #10;
-        check((A == B) ? 8'd1 : 8'd0, "Equal To");
+        check((A == B) ? 32'd1 : 32'd0, "Equal To");
 
         $display("----------------------------------------");
         $display("TOTAL: %0d PASSED, %0d FAILED", pass_count, fail_count);
         $finish;
     end
 
-    // Making a reusable function for everytask
-    task check(input [8:0] expected, input [127:0] op_name);
+    // Reusable task for every test
+    task check(input [31:0] expected, input [127:0] op_name);
         begin
             if (ALU_Out !== expected) begin
                 $display("FAIL: %0s | A=%d B=%d Expected=%d Got=%d", op_name, A, B, expected, ALU_Out);
