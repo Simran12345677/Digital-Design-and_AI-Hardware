@@ -15,20 +15,59 @@ https://github.com/user-attachments/assets/7090c5cf-63d5-4617-8f56-9b2af44d69c4
   
 # AI-Driven Density-Based Smart Traffic Controller
 
-An intelligent traffic management system that uses Computer Vision and Arduino to dynamically adjust traffic light timers based on real-time vehicle density.
+A 4-lane traffic management prototype that uses computer vision and Arduino to give signal priority to the busiest lane, based on real-time vehicle density.
+
+## 🚦 Problem
+Fixed-timer signals give every lane the same green time, so empty roads get green while crowded lanes wait.
+
+## ✨ Features
+* Vehicle detection and counting for each of the 4 lanes
+* Priority ordering: the busiest lane gets green first
+* Dynamic green-light countdown on 7-segment displays
+* Firebase real-time sync to a web dashboard
+* Custom PCB for the signal and timer modules
 
 ## 🛠 Tech Stack & Hardware
-* **Hardware:** Arduino Mega, ESP32 (IP Camera Stream), 74HC595 Shift Register, 7-Segment Display
+* **Hardware:** Arduino Mega, CP Plus DVR with 4 cameras, 74HC595 shift registers, 7-segment displays, signal LEDs, custom PCB
 * **Software:** Python, OpenCV, Arduino IDE
-* **AI/Model:** Roboflow Inference API (Custom Car Detection Model)
+* **AI/Model:** Roboflow custom vehicle detection model
+* **Cloud & UI:** Firebase, HTML dashboard
 
-## ⚙️ System Architecture & Logic
-1. **Live Feed:** ESP32 captures and streams the live video feed of the road intersection.
-2. **Object Detection:** A Python script (`traffic_vision.py`) fetches the stream and runs inference using a custom-trained Roboflow model to detect and count the number of cars present.
-3. **Hardware Integration:** The live car count is transmitted to the Arduino board via Serial communication (e.g., `CARS:3`).
-4. **Dynamic Timer Allocation:** The Arduino (`timer_logic.ino`) scales the green light duration dynamically (`1 Car = 5 seconds`) and drives a hardware countdown using a shift-register and 7-segment display mechanism
+## ⚙️ System Architecture
+`4 cameras → DVR → Python + OpenCV → Roboflow model → Priority logic → Arduino → Signals & timers`
 
+1. **Live Feed:** The DVR provides a live feed of all 4 lanes.
+2. **Object Detection:** `traffic_vision.py` reads the feed and uses the Roboflow model to count vehicles in each lane.
+3. **Priority Logic:** Lanes are ordered by vehicle count.
+4. **Hardware Integration:** Data is sent to the Arduino over serial communication.
+5. **Dynamic Timer:** `timer_logic.ino` sets the green duration (1 car = 5 seconds) and drives the countdown through the shift registers.
+6. **Dashboard:** Signal status, traffic level and timers are shown live through Firebase.
 
 ## 📂 File Structure
-* `traffic_vision.py`: Handles video streaming, API calls for object detection, and serial transmission.
-* `timer_logic.ino`: Embedded C++ script for processing serial inputs, state management, and 7-segment hardware execution.
+* `traffic_vision.py`: Video handling, object detection and serial transmission
+* `timer_logic.ino`: Serial input processing, signal states and 7-segment control
+* `index.html`: Traffic control dashboard
+
+## 🚀 Setup
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/Simran12345677/Density-Based-Traffic-light-system.git
+   ```
+2. Install the Python dependencies:
+   ```bash
+   pip install opencv-python inference-sdk pyserial
+   ```
+3. Upload `timer_logic.ino` to the Arduino Mega using the Arduino IDE.
+4. In `traffic_vision.py`, set your Roboflow API key, camera stream URL and serial port. Do not commit your API key.
+5. Run the system:
+   ```bash
+   python traffic_vision.py
+   ```
+6. Open `index.html` in a browser to view the dashboard.
+
+## 🎥 Demo
+[Watch the demo video](https://drive.google.com/file/d/1E78OF8NSxBRRu4dislRvt4L5Odqq9v7Q/view?usp=sharing)
+
+## 🔭 Future Scope
+* Interconnected cameras and coordinated priority across junctions
+* Emergency vehicle priority
