@@ -11,9 +11,7 @@
 
 https://github.com/user-attachments/assets/7090c5cf-63d5-4617-8f56-9b2af44d69c4
 
-
-  
-# AI-Driven Density-Based Smart Traffic Controller
+ # AI-Driven Density-Based Smart Traffic Controller
 
 A 4-lane traffic management prototype that uses computer vision and Arduino to give signal priority to the busiest lane, based on real-time vehicle density.
 
@@ -28,7 +26,7 @@ Fixed-timer signals give every lane the same green time, so empty roads get gree
 * Custom PCB for the signal and timer modules
 
 ## 🛠 Tech Stack & Hardware
-* **Hardware:** Arduino Mega, CP Plus DVR with 4 cameras, 74HC595 shift registers, 7-segment displays, signal LEDs, custom PCB
+* **Hardware:** Arduino Mega, CP Plus DVR with 4 cameras (V2), ESP32 camera (V1), 74HC595 shift registers, 7-segment displays, signal LEDs, custom PCB
 * **Software:** Python, OpenCV, Arduino IDE
 * **AI/Model:** Roboflow custom vehicle detection model
 * **Cloud & UI:** Firebase, HTML dashboard
@@ -36,7 +34,7 @@ Fixed-timer signals give every lane the same green time, so empty roads get gree
 ## ⚙️ System Architecture
 `4 cameras → DVR → Python + OpenCV → Roboflow model → Priority logic → Arduino → Signals & timers`
 
-1. **Live Feed:** The DVR provides a live feed of all 4 lanes.
+1. **Live Feed:** The CP Plus DVR provides a live feed of all 4 lanes. The initial version used an ESP32 camera stream.
 2. **Object Detection:** `traffic_vision.py` reads the feed and uses the Roboflow model to count vehicles in each lane.
 3. **Priority Logic:** Lanes are ordered by vehicle count.
 4. **Hardware Integration:** Data is sent to the Arduino over serial communication.
@@ -66,7 +64,10 @@ Fixed-timer signals give every lane the same green time, so empty roads get gree
 6. Open `index.html` in a browser to view the dashboard.
 
 ## 🎥 Demo
-[Watch the demo video](https://drive.google.com/file/d/1E78OF8NSxBRRu4dislRvt4L5Odqq9v7Q/view?usp=sharing)
+| Version | Camera Setup | Video |
+|---|---|---|
+| V1 (initial prototype) | ESP32 camera stream | [Watch](https://drive.google.com/file/d/1E78OF8NSxBRRu4dislRvt4L5Odqq9v7Q/view?usp=sharing) |
+| V2 (upgraded) | CP Plus cameras with DVR | [Watch](https://drive.google.com/file/d/1a5QoP4C6ZifVLQAJPuQkRnc-UJTovaHW/view?usp=sharing) |
 
 ## 🔭 Future Scope
 * Interconnected cameras and coordinated priority across junctions
